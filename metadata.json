@@ -1,0 +1,6 @@
+{
+  "name": "Hotel Reservation System",
+  "description": "A complete Hotel Reservation System featuring room management, customer databases, reservation bookings with collision prevention, and business statistics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

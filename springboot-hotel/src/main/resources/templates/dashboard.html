@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Tableau de Bord - Hôtel Royal</title>
+</head>
+<body>
+
+    <div layout:fragment="content">
+        <!-- Dashboard Header -->
+        <div class="row mb-4 align-items-center">
+            <div class="col-md-6">
+                <h2 class="fw-bold text-dark mb-1">
+                    <i class="fa-solid fa-chart-pie text-warning me-2"></i>Tableau de Bord
+                </h2>
+                <p class="text-muted">Aperçu général de l'activité commerciale et opérationnelle</p>
+            </div>
+            <!-- Occupancy Period Filter Form -->
+            <div class="col-md-6 text-md-end">
+                <form action="/" method="get" class="row g-2 justify-content-md-end align-items-center">
+                    <div class="col-auto">
+                        <label class="col-form-label text-muted small fw-bold">Période d'occupation :</label>
+                    </div>
+                    <div class="col-auto">
+                        <input type="date" name="startDate" th:value="${startDate}" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="col-auto">
+                        <span class="text-muted small">au</span>
+                    </div>
+                    <div class="col-auto">
+                        <input type="date" name="endDate" th:value="${endDate}" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-warning btn-sm fw-bold px-3">
+                            <i class="fa-solid fa-arrows-rotate me-1"></i>Calculer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 4-Stat Cards Row -->
+        <div class="row g-3 mb-4">
+            <!-- Rooms Total Card -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="card card-custom p-4 bg-white border-start border-primary border-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="text-muted text-uppercase small fw-bold">Total Chambres</span>
+                            <h3 class="fw-bold text-dark mt-1 mb-0" th:text="${totalRooms}">24</h3>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary">
+                            <i class="fa-solid fa-bed fa-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rooms Free Card -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="card card-custom p-4 bg-white border-start border-success border-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="text-muted text-uppercase small fw-bold">Chambres Libres</span>
+                            <h3 class="fw-bold text-success mt-1 mb-0" th:text="${availableRooms}">15</h3>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-3 rounded-circle text-success">
+                            <i class="fa-solid fa-circle-check fa-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Occupancy Period Rate Card -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="card card-custom p-4 bg-white border-start border-warning border-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="text-muted text-uppercase small fw-bold">Taux d'Occupation</span>
+                            <h3 class="fw-bold text-warning mt-1 mb-0" th:text="${occupancyRate} + ' %'">68.5%</h3>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-3 rounded-circle text-warning">
+                            <i class="fa-solid fa-calendar-days fa-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RevPAR Card -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="card card-custom p-4 bg-white border-start border-danger border-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="text-muted text-uppercase small fw-bold">RevPAR</span>
+                            <h3 class="fw-bold text-danger mt-1 mb-0" th:text="${revPar} + ' €'">142.50 €</h3>
+                        </div>
+                        <div class="bg-danger bg-opacity-10 p-3 rounded-circle text-danger">
+                            <i class="fa-solid fa-money-bill-trend-up fa-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Revenue by Room Type Grid -->
+            <div class="col-md-6">
+                <div class="card card-custom p-4 bg-white h-100">
+                    <h5 class="fw-bold text-dark border-bottom pb-3 mb-3">
+                        <i class="fa-solid fa-coins text-warning me-2"></i>Revenus cumulés par type de chambre
+                    </h5>
+                    <div class="py-2">
+                        <!-- SINGLE -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-semibold text-muted">SINGLE</span>
+                                <span class="fw-bold text-dark" th:text="${revenueByRoomType.get(T(com.hotel.reservation.model.RoomType).SINGLE)} + ' €'">320 €</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: 40%"></div>
+                            </div>
+                        </div>
+
+                        <!-- DOUBLE -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-semibold text-muted">DOUBLE</span>
+                                <span class="fw-bold text-dark" th:text="${revenueByRoomType.get(T(com.hotel.reservation.model.RoomType).DOUBLE)} + ' €'">885 €</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"></div>
+                            </div>
+                        </div>
+
+                        <!-- SUITE -->
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-semibold text-muted">SUITE</span>
+                                <span class="fw-bold text-dark" th:text="${revenueByRoomType.get(T(com.hotel.reservation.model.RoomType).SUITE)} + ' €'">2500 €</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Indicators and Quick actions -->
+            <div class="col-md-6">
+                <div class="card card-custom p-4 bg-white h-100">
+                    <h5 class="fw-bold text-dark border-bottom pb-3 mb-3">
+                        <i class="fa-solid fa-bolt text-warning me-2"></i>Raccourcis & Indicateurs
+                    </h5>
+                    <div class="d-flex flex-column gap-3 h-100 justify-content-center py-2">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a href="/reservations/creer" class="btn btn-outline-dark w-full py-3 d-flex flex-column align-items-center card-custom shadow-sm">
+                                    <i class="fa-solid fa-plus-circle fa-xl text-warning mb-2"></i>
+                                    <span class="small fw-semibold text-dark">Nouvelle Réservation</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="/chambres/creer" class="btn btn-outline-dark w-full py-3 d-flex flex-column align-items-center card-custom shadow-sm">
+                                    <i class="fa-solid fa-add fa-xl text-primary mb-2"></i>
+                                    <span class="small fw-semibold text-dark">Ajouter Chambre</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="/clients/creer" class="btn btn-outline-dark w-full py-3 d-flex flex-column align-items-center card-custom shadow-sm">
+                                    <i class="fa-solid fa-user-plus fa-xl text-success mb-2"></i>
+                                    <span class="small fw-semibold text-dark">Ajouter Client</span>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="/reservations" class="btn btn-outline-dark w-full py-3 d-flex flex-column align-items-center card-custom shadow-sm">
+                                    <i class="fa-solid fa-receipt fa-xl text-danger mb-2"></i>
+                                    <span class="small fw-semibold text-dark">Index Factures</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
